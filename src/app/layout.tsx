@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,8 +28,42 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <header>
+          <div className="flex w-full justify-center items-center h-20 bg-white/100 border-b border-black/10 fixed z-50">
+            <div className="max-w-6xl flex justify-between items-center">
+              <div className="logo mr-40 flex items-center gap-2 text-black font-bold">
+                <Image
+                  src="/Logo_baruco.png"
+                  width={50}
+                  height={50}
+                  alt="Baruco Logo"
+                  className="object-contain"
+                />
+                <h4 className="text-green-600">
+                  CÔNG TY CỔ PHẦN CAO SU BÀ RỊA
+                </h4>
+              </div>
+              <ul className="flex gap-10 text-black font-normal">
+                <li>
+                  <button className="">Trang chủ</button>
+                </li>
+                <li>
+                  <button className="hover:bg-sky-700">Giới thiệu</button>
+                </li>
+                <li>
+                  <button className="hover:bg-sky-700">Sản phẩm</button>
+                </li>
+                <li>
+                  <button className="hover:bg-sky-700">Tin tức</button>
+                </li>
+                <li>
+                  <button className="hover:bg-sky-700">Liên hệ</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </header>
         {children}
       </body>
     </html>
